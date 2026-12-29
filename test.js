@@ -246,7 +246,10 @@ test('scope creation', async function (t) {
 
   await t.test('should work on functions in blocks', function () {
     const tree = /** @type {Program} */ (
-      Parser.parse('{function a() {}}', {ecmaVersion: 'latest'})
+      Parser.parse('{function a() {}}', {
+        ecmaVersion: 'latest',
+        sourceType: 'module'
+      })
     )
     const visitors = createVisitors()
 
@@ -262,6 +265,74 @@ test('scope creation', async function (t) {
     })
 
     assert.deepEqual(visitors.scopes, [{block: false, defined: []}])
+  })
+
+  await t.test('should work on functions in blocks (sloppy)', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse(
+        '{ function a() {} async function b() {} function* c() {} }',
+        {ecmaVersion: 'latest', sourceType: 'script'}
+      )
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {enter: visitors.enter, leave: visitors.exit})
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: ['a']}])
+  })
+
+  await t.test(
+    'should work on functions in blocks (`use strict`)',
+    function () {
+      const tree = /** @type {Program} */ (
+        Parser.parse('"use strict"; {function a() {}}', {
+          ecmaVersion: 'latest',
+          sourceType: 'script'
+        })
+      )
+      const visitors = createVisitors()
+
+      walk(tree, {enter: visitors.enter, leave: visitors.exit})
+
+      assert.deepEqual(visitors.scopes, [{block: false, defined: []}])
+    }
+  )
+
+  await t.test('should work on functions in blocks (classes)', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse('class A { b() { {function c() {}} } } {function d() {}}', {
+        ecmaVersion: 'latest',
+        sourceType: 'script'
+      })
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {
+      enter: visitors.enter,
+      leave(node) {
+        if (node.type === 'FunctionExpression') {
+          assert.deepEqual(visitors.scopes.at(-1)?.defined, [])
+        }
+
+        visitors.exit(node)
+      }
+    })
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: ['A', 'd']}])
+  })
+
+  await t.test('should work on functions in blocks (clash)', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse(
+        '{ {function a() {}} let a } try {} catch (b) { {function b() {}} }',
+        {ecmaVersion: 'latest', sourceType: 'script'}
+      )
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {enter: visitors.enter, leave: visitors.exit})
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: ['b']}])
   })
 
   await t.test('should work on function expressions', function () {
