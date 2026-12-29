@@ -78,6 +78,31 @@ test('scope creation', async function (t) {
     assert.ok(called)
   })
 
+  await t.test('should work on switch statements', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse('switch (1) { case 1: let a; var b }', {
+        ecmaVersion: 'latest'
+      })
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {
+      enter: visitors.enter,
+      leave(node) {
+        if (node.type === 'SwitchStatement') {
+          assert.deepEqual(visitors.scopes.at(-1), {
+            block: true,
+            defined: ['a']
+          })
+        }
+
+        visitors.exit(node)
+      }
+    })
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: ['b']}])
+  })
+
   await t.test('should work on try/catch/finally', function () {
     const tree = /** @type {Program} */ (
       Parser.parse(
