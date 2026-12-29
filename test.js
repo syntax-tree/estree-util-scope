@@ -145,6 +145,20 @@ test('scope creation', async function (t) {
     assert.ok(called)
   })
 
+  await t.test('should work on anonymous class declarations', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse('export default class {}', {
+        ecmaVersion: 'latest',
+        sourceType: 'module'
+      })
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {enter: visitors.enter, leave: visitors.exit})
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: []}])
+  })
+
   await t.test('should work on function declarations', function () {
     const tree = /** @type {Program} */ (
       Parser.parse('function a(b) { return b + 1 }', {ecmaVersion: 'latest'})
