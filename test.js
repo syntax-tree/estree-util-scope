@@ -432,6 +432,56 @@ test('scope creation', async function (t) {
     assert.deepEqual(visitors.scopes, [{block: false, defined: ['b']}])
   })
 
+  await t.test('should work on parameters', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse('function a(b, [, c], {d, ...e}, ...f) { var g }', {
+        ecmaVersion: 'latest'
+      })
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {
+      enter: visitors.enter,
+      leave(node) {
+        if (node.type === 'FunctionDeclaration') {
+          assert.deepEqual(visitors.scopes.at(-1), {
+            block: false,
+            defined: ['b', 'c', 'd', 'e', 'f', 'g']
+          })
+        }
+
+        visitors.exit(node)
+      }
+    })
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: ['a']}])
+  })
+
+  await t.test('should work on parameters with expressions', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse('function a([, b = 1], {[c]: d}) { var e }', {
+        ecmaVersion: 'latest'
+      })
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {
+      enter: visitors.enter,
+      leave(node) {
+        if (node.type === 'FunctionDeclaration') {
+          assert.deepEqual(visitors.scopes.at(-1), {
+            block: false,
+            defined: ['b', 'd']
+          })
+        }
+
+        visitors.exit(node)
+      }
+    })
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: ['a']}])
+  })
+
   await t.test('should work on function expressions', function () {
     const tree = /** @type {Program} */ (
       Parser.parse('const a = function b(c) { return c + 1 }', {
