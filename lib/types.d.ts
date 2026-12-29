@@ -17,8 +17,9 @@ export interface Scope {
 }
 
 /**
- * State to track what’s defined;
- * contains `enter`, `exit` callbacks you must call and `scopes`.
+ * State to track what’s defined.
+ *
+ * Contains `enter` and `exit` callbacks you must call and `scopes`.
  */
 export interface Visitors {
   /**

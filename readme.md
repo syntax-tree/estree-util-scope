@@ -1,14 +1,11 @@
 # estree-util-scope
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Size][size-badge]][size]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
+[![Size][badge-size-image]][badge-size-url]
 
-[estree][] utility to check what’s defined in a scope.
+[estree][github-estree] utility to check what’s defined in a scope.
 
 ## Contents
 
@@ -22,15 +19,19 @@
   * [`createVisitors()`](#createvisitors)
 * [Examples](#examples)
   * [Example: just the top scope](#example-just-the-top-scope)
+* [Syntax tree](#syntax-tree)
 * [Compatibility](#compatibility)
-* [Related](#related)
 * [Security](#security)
+* [Related](#related)
 * [Contribute](#contribute)
 * [License](#license)
 
 ## What is this?
 
 This package is a utility that tracks what’s defined in a scope.
+It does not walk the tree itself:
+[`createVisitors`][api-create-visitors] gives you functions to call when
+entering and exiting nodes.
 
 ## When should I use this?
 
@@ -41,17 +42,12 @@ see [`eslint-scope`][github-eslint-scope].
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 16+),
+install with [npm][npmjs-install]:
 
 ```sh
 npm install estree-util-scope
-```
-
-In Deno with [`esm.sh`][esmsh]:
-
-```js
-import {createVisitors} from 'https://esm.sh/estree-util-scope@1'
 ```
 
 In browsers with [`esm.sh`][esmsh]:
@@ -96,9 +92,15 @@ console.log(visitors.scopes.at(-1))
 
 ## API
 
+This package exports the identifier [`createVisitors`][api-create-visitors].
+There is no default export.
+It exports the additional [TypeScript][] types
+[`Scope`][api-scope] and
+[`Visitors`][api-visitors].
+
 ### `Scope`
 
-Scope.
+Scope (TypeScript type).
 
 ###### Fields
 
@@ -111,8 +113,9 @@ Scope.
 
 ### `Visitors`
 
-State to track what’s defined;
-contains `enter`, `exit` callbacks you must call and `scopes`.
+State to track what’s defined (TypeScript type).
+
+Contains `enter` and `exit` callbacks you must call and `scopes`.
 
 ###### Fields
 
@@ -120,7 +123,7 @@ contains `enter`, `exit` callbacks you must call and `scopes`.
   — callback you must call when entering a node
 * `exit` (`(node: Node) => undefined`)
   — callback you must call when exiting (leaving) a node
-* `scopes` (`[topLevel: Scope, ...rest: Scope[]]`)
+* `scopes` ([`[topLevel: Scope, ...rest: Array<Scope>]`][api-scope])
   — list of scopes;
   the first scope is the top-level scope;
   the last scope is the current scope
@@ -135,16 +138,17 @@ There are no parameters.
 
 ###### Returns
 
-State (`Visitors`).
+State ([`Visitors`][api-visitors]).
 
 ## Examples
 
 ### Example: just the top scope
 
-Sometimes, you only care about a top-scope.
-Or otherwise want to skip a node.
+Sometimes,
+you only care about the top scope,
+or otherwise want to skip a node.
 How to do this depends on how you walk the tree.
-With `estree-walker`,
+With [`estree-walker`][github-estree-walker],
 you can skip by calling `this.skip`.
 
 ```js
@@ -189,80 +193,100 @@ console.log(visitors.scopes.at(-1))
 { block: false, defined: [ 'a', 'g' ] }
 ```
 
+## Syntax tree
+
+The syntax tree is [estree][github-estree].
+
 ## Compatibility
 
 Projects maintained by the unified collective are compatible with maintained
 versions of Node.js.
 
-When we cut a new major release, we drop support for unmaintained versions of
-Node.
-This means we try to keep the current release line, `estree-util-scope@1`,
+When we cut a new major release,
+we drop support for unmaintained versions of Node.
+This means we try to keep the current release line,
+`estree-util-scope@1`,
 compatible with Node.js 16.
-
-## Related
 
 ## Security
 
 This package is safe.
 
+## Related
+
+* [`eslint-scope`][github-eslint-scope]
+  — more complex scope analyzer
+* [`estree-walker`][github-estree-walker]
+  — walk an estree
+* [`estree-util-visit`][github-estree-util-visit]
+  — visit nodes in an estree
+
 ## Contribute
 
-See [`contributing.md` in `syntax-tree/.github`][contributing] for ways to get
-started.
-See [`support.md`][support] for ways to get help.
+See
+[`contributing.md`][health-contributing]
+in
+[`syntax-tree/.github`][health]
+for ways to get started.
+See [`support.md`][health-support] for ways to get help.
 
-This project has a [code of conduct][coc].
-By interacting with this repository, organization, or community you agree to
-abide by its terms.
+This project has a [code of conduct][health-coc].
+By interacting with this repository,
+organization,
+or community you agree to abide by its terms.
 
 ## License
 
-[MIT][license] © [Titus Wormer][author]
+[MIT][file-license] © [Titus Wormer][wooorm]
 
 <!-- Definitions -->
 
-[author]: https://wooorm.com
+[api-create-visitors]: #createvisitors
 
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+[api-scope]: #scope
 
-[build]: https://github.com/syntax-tree/estree-util-scope/actions
+[api-visitors]: #visitors
 
-[build-badge]: https://github.com/syntax-tree/estree-util-scope/workflows/main/badge.svg
+[badge-build-image]: https://github.com/syntax-tree/estree-util-scope/workflows/main/badge.svg
 
-[chat]: https://github.com/syntax-tree/unist/discussions
+[badge-build-url]: https://github.com/syntax-tree/estree-util-scope/actions
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/syntax-tree/estree-util-scope.svg
 
-[coc]: https://github.com/syntax-tree/.github/blob/main/code-of-conduct.md
+[badge-coverage-url]: https://codecov.io/github/syntax-tree/estree-util-scope
 
-[collective]: https://opencollective.com/unified
+[badge-downloads-image]: https://img.shields.io/npm/dm/estree-util-scope.svg
 
-[contributing]: https://github.com/syntax-tree/.github/blob/main/contributing.md
+[badge-downloads-url]: https://www.npmjs.com/package/estree-util-scope
 
-[coverage]: https://codecov.io/github/syntax-tree/estree-util-scope
+[badge-size-image]: https://img.shields.io/bundlejs/size/estree-util-scope
 
-[coverage-badge]: https://img.shields.io/codecov/c/github/syntax-tree/estree-util-scope.svg
-
-[downloads]: https://www.npmjs.com/package/estree-util-scope
-
-[downloads-badge]: https://img.shields.io/npm/dm/estree-util-scope.svg
-
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[badge-size-url]: https://bundlejs.com/?q=estree-util-scope
 
 [esmsh]: https://esm.sh
 
-[estree]: https://github.com/estree/estree
+[file-license]: license
 
-[github-eslint-scope]: https://github.com/eslint/eslint-scope
+[github-eslint-scope]: https://github.com/eslint/js/tree/main/packages/eslint-scope
 
-[license]: license
+[github-estree]: https://github.com/estree/estree
 
-[npm]: https://docs.npmjs.com/cli/install
+[github-estree-util-visit]: https://github.com/syntax-tree/estree-util-visit
 
-[size]: https://bundlejs.com/?q=estree-util-scope
+[github-estree-walker]: https://github.com/Rich-Harris/estree-walker
 
-[size-badge]: https://img.shields.io/badge/dynamic/json?label=minzipped%20size\&query=$.size.compressedSize\&url=https://deno.bundlejs.com/?q=estree-util-scope
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+[health]: https://github.com/syntax-tree/.github
 
-[support]: https://github.com/syntax-tree/.github/blob/main/support.md
+[health-coc]: https://github.com/syntax-tree/.github/blob/main/code-of-conduct.md
+
+[health-contributing]: https://github.com/syntax-tree/.github/blob/main/contributing.md
+
+[health-support]: https://github.com/syntax-tree/.github/blob/main/support.md
+
+[npmjs-install]: https://docs.npmjs.com/cli/install
+
+[typescript]: https://www.typescriptlang.org
+
+[wooorm]: https://wooorm.com
