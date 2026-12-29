@@ -50,7 +50,7 @@ test('scope creation', async function (t) {
       }
     })
 
-    assert(called)
+    assert.ok(called)
   })
 
   await t.test('should work on block statements', function () {
@@ -75,7 +75,7 @@ test('scope creation', async function (t) {
       }
     })
 
-    assert(called)
+    assert.ok(called)
   })
 
   await t.test('should work on try/catch/finally', function () {
@@ -142,7 +142,7 @@ test('scope creation', async function (t) {
       }
     })
 
-    assert(called)
+    assert.ok(called)
   })
 
   await t.test('should work on function declarations', function () {
@@ -173,7 +173,7 @@ test('scope creation', async function (t) {
       }
     })
 
-    assert(called)
+    assert.ok(called)
   })
 
   await t.test('should work on anonymous function declarations', function () {
@@ -207,7 +207,7 @@ test('scope creation', async function (t) {
       }
     })
 
-    assert(called)
+    assert.ok(called)
   })
 
   await t.test('should work on function expressions', function () {
@@ -240,7 +240,7 @@ test('scope creation', async function (t) {
       }
     })
 
-    assert(called)
+    assert.ok(called)
   })
 
   await t.test('should work on imports/exports', function () {
@@ -268,7 +268,7 @@ test('scope creation', async function (t) {
       }
     })
 
-    assert(called)
+    assert.ok(called)
   })
 })
 

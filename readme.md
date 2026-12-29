@@ -221,48 +221,48 @@ abide by its terms.
 
 <!-- Definitions -->
 
-[build-badge]: https://github.com/syntax-tree/estree-util-scope/workflows/main/badge.svg
-
-[build]: https://github.com/syntax-tree/estree-util-scope/actions
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/syntax-tree/estree-util-scope.svg
-
-[coverage]: https://codecov.io/github/syntax-tree/estree-util-scope
-
-[downloads-badge]: https://img.shields.io/npm/dm/estree-util-scope.svg
-
-[downloads]: https://www.npmjs.com/package/estree-util-scope
-
-[size-badge]: https://img.shields.io/badge/dynamic/json?label=minzipped%20size&query=$.size.compressedSize&url=https://deno.bundlejs.com/?q=estree-util-scope
-
-[size]: https://bundlejs.com/?q=estree-util-scope
-
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+[author]: https://wooorm.com
 
 [backers-badge]: https://opencollective.com/unified/backers/badge.svg
 
-[collective]: https://opencollective.com/unified
+[build]: https://github.com/syntax-tree/estree-util-scope/actions
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[build-badge]: https://github.com/syntax-tree/estree-util-scope/workflows/main/badge.svg
 
 [chat]: https://github.com/syntax-tree/unist/discussions
 
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
 
-[npm]: https://docs.npmjs.com/cli/install
+[coc]: https://github.com/syntax-tree/.github/blob/main/code-of-conduct.md
 
-[esmsh]: https://esm.sh
-
-[license]: license
-
-[author]: https://wooorm.com
+[collective]: https://opencollective.com/unified
 
 [contributing]: https://github.com/syntax-tree/.github/blob/main/contributing.md
 
-[support]: https://github.com/syntax-tree/.github/blob/main/support.md
+[coverage]: https://codecov.io/github/syntax-tree/estree-util-scope
 
-[coc]: https://github.com/syntax-tree/.github/blob/main/code-of-conduct.md
+[coverage-badge]: https://img.shields.io/codecov/c/github/syntax-tree/estree-util-scope.svg
+
+[downloads]: https://www.npmjs.com/package/estree-util-scope
+
+[downloads-badge]: https://img.shields.io/npm/dm/estree-util-scope.svg
+
+[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+
+[esmsh]: https://esm.sh
 
 [estree]: https://github.com/estree/estree
 
 [github-eslint-scope]: https://github.com/eslint/eslint-scope
+
+[license]: license
+
+[npm]: https://docs.npmjs.com/cli/install
+
+[size]: https://bundlejs.com/?q=estree-util-scope
+
+[size-badge]: https://img.shields.io/badge/dynamic/json?label=minzipped%20size\&query=$.size.compressedSize\&url=https://deno.bundlejs.com/?q=estree-util-scope
+
+[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+
+[support]: https://github.com/syntax-tree/.github/blob/main/support.md
