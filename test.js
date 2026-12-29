@@ -280,13 +280,13 @@ test('scope creation', async function (t) {
           called = true
           assert.deepEqual(visitors.scopes.at(-1), {
             block: false,
-            defined: ['c']
+            defined: ['b', 'c']
           })
         } else if (node.type === 'Program') {
           called = true
           assert.deepEqual(visitors.scopes.at(-1), {
             block: false,
-            defined: ['a', 'b']
+            defined: ['a']
           })
         }
 
