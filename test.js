@@ -506,6 +506,17 @@ test('scope setting', async function (t) {
     assert.equal(calls, 2)
   })
 
+  await t.test('should define names once', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse('var a = 1; var a = 2', {ecmaVersion: 'latest'})
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {enter: visitors.enter, leave: visitors.exit})
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: ['a']}])
+  })
+
   await t.test('should support array patterns', function () {
     const tree = /** @type {Program} */ (
       Parser.parse('var a = 1, [, b] = x(), {c = b, ...d} = y()', {
