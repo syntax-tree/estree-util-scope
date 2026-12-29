@@ -159,6 +159,26 @@ test('scope creation', async function (t) {
     assert.deepEqual(visitors.scopes, [{block: false, defined: []}])
   })
 
+  await t.test('should work on classes in blocks', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse('{class A {}}', {ecmaVersion: 'latest'})
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {
+      enter: visitors.enter,
+      leave(node) {
+        if (node.type === 'BlockStatement') {
+          assert.deepEqual(visitors.scopes.at(-1)?.defined, ['A'])
+        }
+
+        visitors.exit(node)
+      }
+    })
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: []}])
+  })
+
   await t.test('should work on function declarations', function () {
     const tree = /** @type {Program} */ (
       Parser.parse('function a(b) { return b + 1 }', {ecmaVersion: 'latest'})
