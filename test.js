@@ -244,6 +244,26 @@ test('scope creation', async function (t) {
     assert.ok(called)
   })
 
+  await t.test('should work on functions in blocks', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse('{function a() {}}', {ecmaVersion: 'latest'})
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {
+      enter: visitors.enter,
+      leave(node) {
+        visitors.exit(node)
+
+        if (node.type === 'FunctionDeclaration') {
+          assert.deepEqual(visitors.scopes.at(-1)?.defined, ['a'])
+        }
+      }
+    })
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: []}])
+  })
+
   await t.test('should work on function expressions', function () {
     const tree = /** @type {Program} */ (
       Parser.parse('const a = function b(c) { return c + 1 }', {
