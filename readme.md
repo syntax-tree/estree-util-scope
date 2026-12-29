@@ -106,7 +106,7 @@ Scope (TypeScript type).
 
 * `block` (`boolean`)
   — whether this is a block scope or not;
-  blocks are things made by `for` and `try` and `if`;
+  blocks are things made by `for`, `if`, `try`, and class expressions;
   non-blocks are functions and the top-level scope
 * `defined` (`Array<string>`)
   — identifiers that are defined in this scope

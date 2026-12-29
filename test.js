@@ -179,6 +179,31 @@ test('scope creation', async function (t) {
     assert.deepEqual(visitors.scopes, [{block: false, defined: []}])
   })
 
+  await t.test('should work on class expressions', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse('const a = class B {}, c = class {}', {
+        ecmaVersion: 'latest'
+      })
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {
+      enter: visitors.enter,
+      leave(node) {
+        if (node.type === 'ClassExpression') {
+          assert.deepEqual(visitors.scopes.at(-1), {
+            block: true,
+            defined: node.id ? ['B'] : []
+          })
+        }
+
+        visitors.exit(node)
+      }
+    })
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: ['a', 'c']}])
+  })
+
   await t.test('should work on function declarations', function () {
     const tree = /** @type {Program} */ (
       Parser.parse('function a(b) { return b + 1 }', {ecmaVersion: 'latest'})
