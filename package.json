@@ -1,38 +1,14 @@
 {
-  "name": "estree-util-scope",
-  "version": "1.0.1",
-  "description": "Check what’s defined in an estree scope",
-  "license": "MIT",
-  "keywords": [
-    "ast",
-    "ecmascript",
-    "estree",
-    "javascript",
-    "scope",
-    "tree"
-  ],
-  "repository": "syntax-tree/estree-util-scope",
-  "bugs": "https://github.com/syntax-tree/estree-util-scope/issues",
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/unified"
-  },
   "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+  "bugs": "https://github.com/syntax-tree/estree-util-scope/issues",
   "contributors": [
     "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
-  ],
-  "sideEffects": false,
-  "type": "module",
-  "exports": "./index.js",
-  "files": [
-    "lib/",
-    "index.d.ts",
-    "index.js"
   ],
   "dependencies": {
     "@types/estree": "^1.0.0",
     "devlop": "^1.0.0"
   },
+  "description": "Check what’s defined in an estree scope",
   "devDependencies": {
     "@types/node": "^26.0.0",
     "acorn": "^8.0.0",
@@ -45,14 +21,26 @@
     "typescript": "^6.0.0",
     "xo": "^5.0.0"
   },
-  "scripts": {
-    "prepack": "npm run build && npm run format",
-    "build": "tsc --build --clean && tsc --build && type-coverage",
-    "format": "remark . -qfo && prettier . -w --log-level warn && xo --fix",
-    "test-api": "node --conditions development test.js",
-    "test-coverage": "c8 --100 --reporter lcov npm run test-api",
-    "test": "npm run build && npm run format && npm run test-coverage"
+  "exports": "./index.js",
+  "files": [
+    "lib/",
+    "index.d.ts",
+    "index.js"
+  ],
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/unified"
   },
+  "keywords": [
+    "ast",
+    "ecmascript",
+    "estree",
+    "javascript",
+    "scope",
+    "tree"
+  ],
+  "license": "MIT",
+  "name": "estree-util-scope",
   "prettier": {
     "bracketSpacing": false,
     "semi": false,
@@ -66,10 +54,20 @@
       "remark-preset-wooorm"
     ]
   },
+  "repository": "syntax-tree/estree-util-scope",
+  "scripts": {
+    "build": "tsc --build --clean && tsc --build && type-coverage",
+    "format": "remark --frail --output --quiet -- . && prettier --log-level warn --write -- . && xo --fix",
+    "prepack": "npm run build && npm run format",
+    "test-api": "node --conditions development test.js",
+    "test-coverage": "c8 --100 --reporter lcov -- npm run test-api",
+    "test": "npm run build && npm run format && npm run test-coverage"
+  },
+  "sideEffects": false,
   "typeCoverage": {
     "atLeast": 100,
-    "detail": true,
-    "ignoreCatch": true,
     "strict": true
-  }
+  },
+  "type": "module",
+  "version": "1.0.1"
 }
