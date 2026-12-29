@@ -103,6 +103,28 @@ test('scope creation', async function (t) {
     assert.deepEqual(visitors.scopes, [{block: false, defined: ['b']}])
   })
 
+  await t.test('should work on switch discriminants', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse('switch (a) { case 1: let b } switch (a) {}', {
+        ecmaVersion: 'latest'
+      })
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {
+      enter(node) {
+        visitors.enter(node)
+
+        if (node.type === 'Identifier' && node.name === 'a') {
+          assert.equal(visitors.scopes.length, 1)
+        }
+      },
+      leave: visitors.exit
+    })
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: []}])
+  })
+
   await t.test('should work on try/catch/finally', function () {
     const tree = /** @type {Program} */ (
       Parser.parse(
