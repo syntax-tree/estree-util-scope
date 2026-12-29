@@ -229,6 +229,31 @@ test('scope creation', async function (t) {
     assert.deepEqual(visitors.scopes, [{block: false, defined: ['a', 'c']}])
   })
 
+  await t.test('should work on static blocks', function () {
+    const tree = /** @type {Program} */ (
+      Parser.parse('class A { static { var b; let c } }', {
+        ecmaVersion: 'latest'
+      })
+    )
+    const visitors = createVisitors()
+
+    walk(tree, {
+      enter: visitors.enter,
+      leave(node) {
+        if (node.type === 'StaticBlock') {
+          assert.deepEqual(visitors.scopes.at(-1), {
+            block: false,
+            defined: ['b', 'c']
+          })
+        }
+
+        visitors.exit(node)
+      }
+    })
+
+    assert.deepEqual(visitors.scopes, [{block: false, defined: ['A']}])
+  })
+
   await t.test('should work on function declarations', function () {
     const tree = /** @type {Program} */ (
       Parser.parse('function a(b) { return b + 1 }', {ecmaVersion: 'latest'})
